@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ A Special Surprise ❤️</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial,sans-serif;
+}
+
+canvas{
+    position:absolute;
+}
+
+h1{
+    position:absolute;
+    color:#ff66b2;
+    text-shadow:0 0 20px hotpink;
+    font-size:45px;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+from{opacity:.7;}
+to{opacity:1;transform:scale(1.08);}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="c"></canvas>
+<h1>I ❤️ You</h1>
+
+<script>
+const canvas=document.getElementById("c");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let t=0;
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,0.15)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+for(let i=0;i<300;i++){
+
+let a=(i+t)*0.05;
+
+let x=16*Math.pow(Math.sin(a),3);
+let y=13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a);
+
+x*=18;
+y*=18;
+
+ctx.fillStyle="rgb(255,"+(120+i%100)+",180)";
+ctx.font="13px Arial";
+ctx.fillText("I love you",
+canvas.width/2+x,
+canvas.height/2-y);
+
+}
+
+t+=0.8;
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+</script>
+
+</body>
+</html>
